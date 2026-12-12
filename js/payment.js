@@ -1,4 +1,4 @@
-const reservation = getReservation();
+const reservation = getMyReservation();
 
 if (
     !reservation ||

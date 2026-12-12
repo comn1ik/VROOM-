@@ -1,4 +1,10 @@
-const reservation = getReservation();
+const reservation = getMyReservation();
+
+if (!reservation) {
+    alert("You have no reservation selected for check-in. Please choose one from My Reservations.");
+    window.location.replace(localStorage.getItem("currentUser") ? "reservations.html" : "Login.html");
+    throw new Error("No reservation for this user.");
+}
 
 
 // ===== Display Reservation Details =====

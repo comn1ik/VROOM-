@@ -35,7 +35,7 @@ if (registerForm) {
             return;
         }
 
-        if (!/^[A-Za-z\u0600-\u06FF\s]{3,50}$/.test(name)) {
+        if (!/^(?=.{3,50}$)[A-Za-z\u0600-\u06FF]+(?:[\s'-][A-Za-z\u0600-\u06FF]+)*$/.test(name)) {
             showRegisterError("Name must contain letters only (at least 3)!");
             return;
         }

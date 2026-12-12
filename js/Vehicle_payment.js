@@ -486,7 +486,7 @@ if (!currentUser || !user || user.status !== "Active" || user.role !== "Driver")
             return;
         }
 
-        if (!/^[A-Za-z\u0600-\u06FF\s]{3,50}$/.test(cardholderName)) {
+        if (!/^(?=.{3,50}$)[A-Za-z\u0600-\u06FF]+(?:[\s'-][A-Za-z\u0600-\u06FF]+)*$/.test(cardholderName)) {
             showMessage(
                 paymentMessages,
                 "Cardholder name must contain letters only (at least 3)."

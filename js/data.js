@@ -104,9 +104,12 @@ if (!localStorage.getItem("reservations")) {
     localStorage.setItem("reservations", JSON.stringify([]));
 }
 
-if (!localStorage.getItem("reservation")) {
-    localStorage.setItem("reservation", JSON.stringify(sampleReservation));
-}
+// The old shared demo reservation (RES001) is no longer seeded: every driver
+// only sees reservations they made themselves.
+(function () {
+    const current = JSON.parse(localStorage.getItem("reservation") || "null");
+    if (current && !current.userEmail) localStorage.removeItem("reservation");
+})();
 
 
 // ===== Generic Helpers =====
@@ -312,6 +315,14 @@ function getReservation() {
     return JSON.parse(
         localStorage.getItem("reservation")
     );
+}
+
+// The current reservation, but only if it belongs to the logged-in user
+function getMyReservation() {
+    const reservation = getReservation();
+    const email = localStorage.getItem("currentUser");
+    if (!reservation || !email || reservation.userEmail !== email) return null;
+    return reservation;
 }
 
 function saveReservation(reservation) {
