@@ -19,8 +19,8 @@ const ctaPrimary = byId("ctaPrimary");
 const ctaSecondary = byId("ctaSecondary");
 
 if (user) {
-    const dashboard = user.role === "Admin" ? "Admin.html" : "HOME.html";
-
+   const dashboard = user.role === "Admin" ? "AdminDashboard.html" : "HOME.html";
+      
     byId("landingAuth").innerHTML =
         '<a class="primary-btn" href="' + dashboard + '">' + t("l.dashboard") + '</a>';
 
@@ -35,7 +35,7 @@ if (user) {
     ctaSecondary.textContent = t("l.login");
 }
 byId("heroSearchForm").addEventListener("submit", function (event) {
-    const dashboard = user.role === "Admin" ? "AdminDashboard.html" : "HOME.html";
+  
     const text = byId("heroSearchInput").value.trim();
 
     window.location.href = text
