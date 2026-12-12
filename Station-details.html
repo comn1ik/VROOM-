@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Station Details | Vroom Vroom</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/stations.css">
+
+    <script src="js/i18n.js"></script>
+</head>
+<body class="profile-page station-page details-page">
+     <header class="profile-header">
+        <button type="button" class="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <img src="assests/logo-without-bg.png" alt="Vroom Logo">
+        <h1>Vroom Vroom</h1>
+        <button type="button" class="lang-toggle" data-lang-toggle data-i18n="lang.toggle">العربية</button>
+    </header>
+    <div class="profile-layout">
+
+        <aside class="profile-sidebar">
+            <nav class="profile-nav">
+                <a class="nav-link" href="HOME.html">
+                    <img src="assests/Icons/house.svg" alt="">
+                    <span data-i18n="nav.home">Home</span>
+                </a>
+                <a class="nav-link active" aria-current="page" href="Stations.html">
+                    <img src="assests/Icons/map-pin.svg" alt="">
+                    <span data-i18n="nav.stations">Find Stations</span>
+                </a>
+                <div class="nav-divider"></div>
+                <a class="nav-link" href="Profile.html">
+                    <img src="assests/Icons/user.svg" alt="">
+                    <span data-i18n="nav.profile">My Profile</span>
+                </a>
+                <a class="nav-link" href="Vehicle_payment.html">
+                    <img src="assests/Icons/car-front.svg" alt="">
+                    <span data-i18n="nav.vehicles">Vehicles &amp; Payment</span>
+                </a>
+                <a class="nav-link" href="reservations.html">
+                    <img src="assests/Icons/calendar.svg" alt="">
+                    <span data-i18n="nav.reservations">Reservations</span>
+                </a>
+                <a class="nav-link" href="history.html">
+                    <img src="assests/Icons/battery-charging.svg" alt="">
+                    <span data-i18n="nav.history">Charging History</span>
+                </a>
+            </nav>
+
+            <button type="button" id="logoutbtn" data-nav-logout>
+                <img src="assests/Icons/log-out.svg" alt="">
+                <span data-i18n="nav.logout">Logout</span>
+            </button>
+        </aside>
+
+        <main class="profile-content">
+
+            <a class="back-link" href="Stations.html" id="backLink">
+                <img src="assests/Icons/arrow-left.svg" alt="" class="ic flip-rtl">
+                <span data-i18n="details.back">Back to stations</span>
+            </a>
+            <div class="empty-state" id="notFound" hidden>
+                <div class="empty-icon"><img src="assests/Icons/circle-alert.svg" alt="" class="ic"></div>
+                <h2 data-i18n="details.notFound">Station not found</h2>
+                <p data-i18n="details.notFoundText">This station may have been removed by the admin.</p>
+                <a class="primary-btn" href="Stations.html" data-i18n="details.browse">Browse Stations</a>
+            </div>
+
+            <div id="stationContent" hidden>
+                <section class="station-hero">
+                    <div class="station-hero-main">
+                        <div class="station-icon"><img src="assests/Icons/zap.svg" alt="" class="ic"></div>
+                        <div>
+                            <h1 id="stationName"></h1>
+                            <p class="station-address">
+                                <img src="assests/Icons/map-pin.svg" alt="" class="ic">
+                                <span id="stationAddress"></span>
+                            </p>
+                            <div class="station-meta" id="stationMeta"></div>
+                        </div>
+                    </div>
+
+                    <div class="station-hero-actions">
+                        <a class="primary-btn" id="reserveStationBtn" href="#">
+                            <img src="assests/Icons/calendar.svg" alt="" class="ic">
+                            <span data-i18n="card.reserve">Reserve Now</span>
+                        </a>
+                        <a class="secondary-btn" id="directionsBtn" href="#" target="_blank" rel="noopener">
+                            <img src="assests/Icons/route.svg" alt="" class="ic">
+                            <span data-i18n="details.directions">Get Directions</span>
+                        </a>
+                    </div>
+                </section>
+
+                <div class="details-grid">
+                    <section>
+                        <div class="section-title" style="margin-top:0">
+                            <h2 data-i18n="details.chargers">Chargers at this station</h2>
+                            <span id="chargerCount" class="charger-badge badge-muted"></span>
+                        </div>
+
+                        <div class="charger-list" id="chargerList"></div>
+
+                        <div class="empty-state" id="noChargers" hidden>
+                            <div class="empty-icon"><img src="assests/Icons/plug.svg" alt="" class="ic"></div>
+                            <h2 data-i18n="details.noChargers">No chargers yet</h2>
+                            <p data-i18n="details.noChargersText">The admin has not added chargers to this station.</p>
+                        </div>
+                    </section>
+                    <aside class="side-stack">
+
+                        <div class="map-card">
+                            <div class="station-map details-map" id="detailsMap"></div>
+                        </div>
+
+                        <div class="panel-card">
+                            <h2 data-i18n="details.availability">Availability</h2>
+                            <div class="availability-bar" id="availabilityBar"></div>
+                            <div class="legend-rows" id="availabilityLegend"></div>
+                        </div>
+
+                        <div class="panel-card">
+                            <h2 data-i18n="details.pricing">Pricing</h2>
+                            <div class="detail-rows" id="pricingRows"></div>
+                        </div>
+
+                    </aside>
+                </div>
+
+                <div class="info-note">
+                    <span>⚠</span>
+                    <p data-i18n="details.note">
+                        A reserved or occupied charger can still be booked for a later time.
+                        Reservations are cancelled automatically if you do not check in within 10 minutes of the start time.
+                    </p>
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <script src="js/navigation.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/reservation-common.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/stations-common.js"></script>
+    <script src="js/station-details.js"></script>
+    <script src="js/details-effects.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vroom-Admin Reports</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-page">
+ <nav class="sidebar">
+    <div class="brand"><img src="assests/logo.png" alt="logo"><span>Vroom Vroom</span></div>
+    <a href="AdminDashboard.html" >Dashboard</a>
+    <a href="AdminAnalytics.html">Analytics</a>
+    <a href="AdminFlagged.html">Flagged Chargers</a>
+    <a href="AdminReport.html" class="active">Reports</a>
+    <a href="AdminStations.html">Stations</a>
+    <a href="AdminChargers.html">Chargers</a>
+    <a href="AdminUsers.html">Users</a>
+    <a href="Login.html">Log out</a>
+</nav>
+    <main class="main">
+        <h1>Reports</h1>
+        <p class="sub">Generate usage, revenue and utilization reports. Data is simulated.</p>
+
+        <form class="card toolbar" id="reportForm">
+            <label>Report type
+                <select id="reportType">
+                    <option value="usage">Usage report</option>
+                    <option value="revenue">Revenue report</option>
+                    <option value="utilization">Utilization analysis</option>
+                </select>
+            </label>
+            <label>Period
+                <select id="reportPeriod">
+                    <option value="">Choose a period</option>
+                    <option value="daily">Daily (today)</option>
+                    <option value="weekly">Weekly (last 7 days)</option>
+                    <option value="monthly">Monthly (last 30 days)</option>
+                </select>
+            </label>
+            <label>Station
+                <select id="reportStation"><option value="all">All stations</option></select>
+            </label>
+            <button type="submit" class="btn primary">Generate report</button>
+            <button type="button" class="btn outline" id="exportBtn" disabled>Export CSV</button>
+        </form>
+
+        <div id="message" role="status"></div>
+        <section class="grid stats" id="summary"></section>
+
+        <section class="card" id="chartCard" hidden style="margin-bottom:24px">
+            <h2 id="chartTitle"></h2>
+            <div id="chart"></div>
+        </section>
+
+        <section class="card" id="tableCard" hidden>
+            <h2 id="tableTitle"></h2>
+            <div class="table-wrap">
+                <table>
+                    <thead id="tHead"></thead>
+                    <tbody id="tBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <script src="js/data.js"></script>
+    <script src="js/AdminReport.js"></script>
+</body>
+</html>

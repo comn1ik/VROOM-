@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Charging History | Vroom Vroom</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="profile-page charging-page">
+
+    <header class="profile-header">
+          <button type="button"
+        class="mobile-menu-btn"
+        aria-label="Toggle navigation"
+        aria-expanded="false">
+    ☰
+</button>
+        <img src="assests/logo-without-bg.png" alt="Vroom Logo">
+        <h1>Vroom Vroom</h1>
+    </header>
+
+    <div class="profile-layout">
+
+        <aside class="profile-sidebar">
+          <nav class="profile-nav">
+    <a href="Profile.html" class="nav-link">
+        <img src="assests/Icons/user.svg" alt="">
+        My Profile
+    </a>
+
+    <a href="Vehicle_payment.html" class="nav-link">
+        <img src="assests/Icons/car-front.svg" alt="">
+        Vehicles & Payment
+    </a>
+
+    <a href="reservations.html" class="nav-link ">
+        <img src="assests/Icons/calendar.svg" alt="">
+        Reservations
+    </a>
+
+    <a href="history.html" class="nav-link active">
+        <img src="assests/Icons/battery-charging.svg" alt="">
+        Charging History
+    </a>
+</nav>
+            <button type="button" id="logoutbtn" data-nav-logout>
+                <img src="assests/Icons/log-out.svg" alt="">
+                Logout
+            </button>
+        </aside>
+
+        <main class="profile-content">
+
+            <h1>Charging History</h1>
+
+            <p class="profile-description">
+                View your previous charging sessions.
+            </p>
+
+            <div id="historyList"></div>
+
+            <div id="emptyHistory"
+                 class="profile-card empty-history" hidden>
+
+                <div class="history-icon">↻</div>
+
+                <h2>No charging history yet</h2>
+
+                <p>
+                    Your completed charging sessions
+                    will appear here.
+                </p>
+
+            </div>
+
+            <div class="history-actions">
+
+                <button id="homeBtn" class="secondary-btn">
+                    Back to Home
+                </button>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/history.js"></script>
+    <script src="js/navigation.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title data-i18n="title.stations">Find Stations | Vroom Vroom</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/stations.css">
+
+    <script src="js/i18n.js"></script>
+</head>
+<body class="profile-page station-page search-page">
+    <header class="profile-header">
+        <button type="button" class="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <img src="assests/logo-without-bg.png" alt="Vroom Logo">
+        <h1>Vroom Vroom</h1>
+        <button type="button" class="lang-toggle" data-lang-toggle data-i18n="lang.toggle">العربية</button>
+    </header>
+    <div class="profile-layout">
+
+        <aside class="profile-sidebar">
+            <nav class="profile-nav">
+                <a class="nav-link" href="HOME.html">
+                    <img src="assests/Icons/house.svg" alt="">
+                    <span data-i18n="nav.home">Home</span>
+                </a>
+                <a class="nav-link active" aria-current="page" href="Stations.html">
+                    <img src="assests/Icons/map-pin.svg" alt="">
+                    <span data-i18n="nav.stations">Find Stations</span>
+                </a>
+                <div class="nav-divider"></div>
+                <a class="nav-link" href="Profile.html">
+                    <img src="assests/Icons/user.svg" alt="">
+                    <span data-i18n="nav.profile">My Profile</span>
+                </a>
+                <a class="nav-link" href="Vehicle_payment.html">
+                    <img src="assests/Icons/car-front.svg" alt="">
+                    <span data-i18n="nav.vehicles">Vehicles &amp; Payment</span>
+                </a>
+                <a class="nav-link" href="reservations.html">
+                    <img src="assests/Icons/calendar.svg" alt="">
+                    <span data-i18n="nav.reservations">Reservations</span>
+                </a>
+                <a class="nav-link" href="history.html">
+                    <img src="assests/Icons/battery-charging.svg" alt="">
+                    <span data-i18n="nav.history">Charging History</span>
+                </a>
+            </nav>
+
+            <button type="button" id="logoutbtn" data-nav-logout>
+                <img src="assests/Icons/log-out.svg" alt="">
+                <span data-i18n="nav.logout">Logout</span>
+            </button>
+        </aside>
+
+        <main class="profile-content">
+
+            <div class="page-heading">
+                <div>
+                    <h1 data-i18n="search.title">Find Charging Stations</h1>
+                    <p class="profile-description" data-i18n="search.subtitle">Search by name and filter by distance, price, charger type and availability.</p>
+                </div>
+
+                <div>
+                    <div class="location-pill">
+                        <img src="assests/Icons/navigation.svg" alt="" class="ic">
+                        <span><span data-i18n="search.from">From:</span> <strong id="locationLabel"></strong></span>
+                        <button type="button" id="locateBtn">
+                            <img src="assests/Icons/locate-fixed.svg" alt="" class="ic">
+                            <span data-i18n="search.useLocation">Use my location</span>
+                        </button>
+                    </div>
+                    <p class="location-message" id="locationMessage" role="status"></p>
+                </div>
+            </div>
+            <section class="filter-card" aria-label="Search and filters">
+
+                <div class="search-field">
+                    <img src="assests/Icons/search.svg" alt="" class="ic">
+                    <input type="search" id="searchInput" placeholder="Search by station name or area..." data-i18n-placeholder="search.placeholder" aria-label="Search stations">
+                </div>
+
+                <div class="filter-row">
+
+                    <div class="filter-field">
+                        <label for="distanceSelect" data-i18n="f.distance">Distance</label>
+                        <select id="distanceSelect">
+                            <option value="" data-i18n="f.anyDistance">Any distance</option>
+                            <option value="5" data-i18n="f.within5">Within 5 km</option>
+                            <option value="10" data-i18n="f.within10">Within 10 km</option>
+                            <option value="20" data-i18n="f.within20">Within 20 km</option>
+                            <option value="50" data-i18n="f.within50">Within 50 km</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label class="filter-label" for="priceRange">
+                            <span data-i18n="f.maxPrice">Max price</span>
+                            <span class="price-value" id="priceValue"></span>
+                        </label>
+                        <input type="range" id="priceRange" min="0.30" max="1.50" step="0.05" value="1.50">
+                    </div>
+
+                    <div class="filter-field">
+                        <span class="filter-label" id="typeLabel" data-i18n="f.type">Charger type</span>
+                        <div class="segmented" role="group" aria-labelledby="typeLabel" id="typeGroup">
+                            <button type="button" data-type="" class="active" data-i18n="f.all">All</button>
+                            <button type="button" data-type="AC">AC</button>
+                            <button type="button" data-type="DC">DC</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="sortSelect" data-i18n="f.sort">Sort by</label>
+                        <select id="sortSelect">
+                            <option value="distance" data-i18n="sort.distance">Nearest first</option>
+                            <option value="price" data-i18n="sort.price">Cheapest first</option>
+                            <option value="available" data-i18n="sort.available">Most available</option>
+                            <option value="name" data-i18n="sort.name">Name (A-Z)</option>
+                        </select>
+                    </div>
+
+                    <button type="button" class="reset-btn" id="resetBtn">
+                        <img src="assests/Icons/filter-x.svg" alt="" class="ic">
+                        <span data-i18n="f.reset">Reset</span>
+                    </button>
+                </div>
+
+                <div class="toggle-row">
+                    <label class="switch">
+                        <input type="checkbox" id="availableOnly">
+                        <span data-i18n="f.availableOnly">Available now only</span>
+                    </label>
+
+                    <label class="switch" id="vehicleSwitch" hidden>
+                        <input type="checkbox" id="vehicleOnly">
+                        <span id="vehicleSwitchText"></span>
+                    </label>
+                </div>
+            </section>
+            <div class="results-bar">
+                <p id="resultsCount" role="status" aria-live="polite"></p>
+
+                <div class="segmented view-toggle" role="group" aria-label="View" id="viewToggle">
+                    <button type="button" data-view="list" class="active" data-i18n="view.list">List</button>
+                    <button type="button" data-view="map" data-i18n="view.map">Map</button>
+                </div>
+            </div>
+
+            <div class="results-layout show-list" id="resultsLayout">
+
+                <div>
+                    <div class="results-list" id="stationList"></div>
+
+                    <div class="empty-state" id="emptyResults" hidden>
+                        <div class="empty-icon"><img src="assests/Icons/search.svg" alt="" class="ic"></div>
+                        <h2 data-i18n="search.empty">No stations match your search</h2>
+                        <p data-i18n="search.emptyText">Try another name or remove some filters.</p>
+                        <button type="button" class="primary-btn" id="emptyResetBtn" data-i18n="search.resetFilters">Reset Filters</button>
+                    </div>
+                </div>
+
+                <aside class="results-map">
+                    <div class="map-card">
+                        <div class="station-map" id="stationsMap"></div>
+                        <div class="map-legend">
+                            <span><i style="background:#0E9F6E"></i><span data-i18n="legend.available">Available</span></span>
+                            <span><i style="background:#D97706"></i><span data-i18n="legend.busy">Busy</span></span>
+                            <span><i style="background:#94A3B8"></i><span data-i18n="legend.off">Out of service</span></span>
+                            <span><i style="background:#2563EB"></i><span data-i18n="legend.you">You</span></span>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+
+        </main>
+    </div>
+
+    <script src="js/navigation.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/reservation-common.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/stations-common.js"></script>
+    <script src="js/stations.js"></script>
+    <script src="js/stations-effects.js"></script>
+
+</body>
+</html>

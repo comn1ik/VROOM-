@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Check-in | Vroom Vroom</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="profile-page charging-page">
+
+    <header class="profile-header">
+        <button type="button"
+        class="mobile-menu-btn"
+        aria-label="Toggle navigation"
+        aria-expanded="false">
+    ☰
+</button>
+        <img src="assests/logo-without-bg.png" alt="Vroom Logo">
+        <h1>Vroom Vroom</h1>
+    </header>
+
+    <div class="profile-layout">
+
+        <aside class="profile-sidebar">
+          <nav class="profile-nav">
+
+    <a href="Profile.html" class="nav-link">
+        <img src="assests/Icons/user.svg" alt="">
+        My Profile
+    </a>
+
+    <a href="Vehicle_payment.html" class="nav-link">
+        <img src="assests/Icons/car-front.svg" alt="">
+        Vehicles & Payment
+    </a>
+
+    <a href="reservations.html" class="nav-link active">
+        <img src="assests/Icons/calendar.svg" alt="">
+        Reservations
+    </a>
+
+    <a href="history.html" class="nav-link">
+        <img src="assests/Icons/battery-charging.svg" alt="">
+        Charging History
+    </a>
+
+</nav>
+            <button type="button" id="logoutbtn" data-nav-logout>
+                <img src="assests/Icons/log-out.svg" alt="">
+                Logout
+            </button>
+        </aside>
+
+        <main class="profile-content">
+
+            <h1>Check-in</h1>
+
+            <p class="profile-description">
+                Ready to start your charging session?
+            </p>
+
+            <div class="charging-content">
+
+                <div class="profile-card reservation-card">
+
+                    <h2>Reservation Details</h2>
+
+                    <p>Reservation ID:
+                        <span id="reservationId"></span>
+                    </p>
+
+                    <p>Station:
+                        <span id="stationName"></span>
+                    </p>
+
+                    <p>Charger ID:
+                        <span id="chargerId"></span>
+                    </p>
+
+                    <p>Connector Type:
+                        <span id="connectorType"></span>
+                    </p>
+
+                    <p>Vehicle:
+                        <span id="vehicleName"></span>
+                    </p>
+
+                    <p>Reservation Date:
+                        <span id="reservationDate"></span>
+                    </p>
+
+                    <p>Reservation Time:
+                        <span id="reservationTime"></span>
+                    </p>
+
+                    <p>Price per kWh:
+                        <span id="price"></span>
+                    </p>
+
+                    <p>Charger Status:
+                        <span id="chargerStatus"></span>
+                    </p>
+
+                </div>
+
+                <button id="checkinBtn" class="primary-btn">
+                    Confirm Check-in
+                </button>
+
+                <div class="checkin-note">
+                    <span>⚠</span>
+
+                    <p>
+                        Please check in within 10 minutes
+                        of your reservation start time.
+                    </p>
+                </div>
+
+                <p id="message"></p>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/checkin.js"></script>
+    <script src="js/navigation.js"></script>
+
+</body>
+</html>

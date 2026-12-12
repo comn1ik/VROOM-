@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Booking Confirmation | Vroom Vroom</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="profile-page vehicle-page charging-page reservation-page">
+
+    <header class="profile-header">
+        <button type="button"
+        class="mobile-menu-btn"
+        aria-label="Toggle navigation"
+        aria-expanded="false">
+    ☰
+</button>
+        <img src="assests/logo-without-bg.png" alt="Vroom Logo">
+        <h1>Vroom Vroom</h1>
+    </header>
+
+    <div class="profile-layout">
+
+        <aside class="profile-sidebar">
+            <nav class="profile-nav">
+
+                <a href="Profile.html" class="nav-link">
+                    <img src="assests/Icons/user.svg" alt="">
+                    My Profile
+                </a>
+
+                <a href="Vehicle_payment.html" class="nav-link">
+                    <img src="assests/Icons/car-front.svg" alt="">
+                    Vehicles &amp; Payment
+                </a>
+
+                <a href="reservations.html" class="nav-link active" aria-current="page">
+                    <img src="assests/Icons/calendar.svg" alt="">
+                    Reservations
+                </a>
+
+                <a href="history.html" class="nav-link">
+                    <img src="assests/Icons/battery-charging.svg" alt="">
+                    Charging History
+                </a>
+
+            </nav>
+
+            <button type="button" id="logoutbtn">
+                <img src="assests/Icons/log-out.svg" alt="">
+                Logout
+            </button>
+        </aside>
+
+        <main class="profile-content">
+
+            <h1 id="pageTitle">Reservation Confirmed!</h1>
+
+            <p class="profile-description" id="pageDescription">
+                Your charger is held for you. Keep this confirmation for your records.
+            </p>
+
+            <div class="receipt-grid">
+
+                <div class="profile-card reservation-card">
+
+                    <div class="receipt-heading">
+                        <h2>Booking Confirmation</h2>
+                        <span class="receipt-status" id="statusBadge">✓ Confirmed</span>
+                    </div>
+
+                    <p>Reservation ID:
+                        <span id="reservationId"></span>
+                    </p>
+
+                    <p>Station:
+                        <span id="stationName"></span>
+                    </p>
+
+                    <p>Charger:
+                        <span id="chargerInfo"></span>
+                    </p>
+
+                    <p>Vehicle:
+                        <span id="vehicleName"></span>
+                    </p>
+
+                    <p>Date:
+                        <span id="reservationDate"></span>
+                    </p>
+
+                    <p>Time Window:
+                        <span id="reservationTime"></span>
+                    </p>
+
+                    <p>Price per kWh:
+                        <span id="price"></span>
+                    </p>
+
+                    <p>Estimated Energy:
+                        <span id="estimatedEnergy"></span>
+                    </p>
+
+                    <p>Booked On:
+                        <span id="createdAt"></span>
+                    </p>
+
+                    <div class="payment-total">
+                        <strong>Estimated Cost</strong>
+                        <span id="estimatedCost" class="estimated-cost"></span>
+                    </div>
+
+                </div>
+
+                <div class="profile-card completion-card">
+
+                    <div class="completion-heading">
+                        <div class="success-icon" id="completionIcon">✓</div>
+                        <h2 id="completionTitle">You're all set</h2>
+                    </div>
+
+                    <p class="completion-description" id="completionText">
+                        Arrive at the station on time and check in within
+                        10 minutes of your start time. The final cost is
+                        calculated from the energy delivered and paid with
+                        your saved payment method.
+                    </p>
+
+                    <div class="receipt-actions">
+
+                        <button id="checkinBtn" class="primary-btn">
+                            Go to Check-in
+                        </button>
+
+                        <button id="reservationsBtn" class="secondary-btn">
+                            View My Reservations
+                        </button>
+
+                        <button id="printBtn" class="secondary-btn">
+                            Print Confirmation
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="js/navigation.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/reservation-common.js"></script>
+    <script src="js/confirmation.js"></script>
+
+</body>
+</html>

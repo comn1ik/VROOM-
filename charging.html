@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Charging Session | Vroom Vroom</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="profile-page charging-page">
+
+    <header class="profile-header">
+        <button type="button"
+        class="mobile-menu-btn"
+        aria-label="Toggle navigation"
+        aria-expanded="false">
+    ☰
+</button>
+        <img src="assests/logo-without-bg.png" alt="Vroom Logo">
+        <h1>Vroom Vroom</h1>
+    </header>
+
+    <div class="profile-layout">
+
+        <aside class="profile-sidebar">
+           <nav class="profile-nav">
+    <a href="Profile.html" class="nav-link">
+        <img src="assests/Icons/user.svg" alt="">
+        My Profile
+    </a>
+
+    <a href="Vehicle_payment.html" class="nav-link">
+        <img src="assests/Icons/car-front.svg" alt="">
+        Vehicles & Payment
+    </a>
+
+    <a href="reservations.html" class="nav-link active">
+        <img src="assests/Icons/calendar.svg" alt="">
+        Reservations
+    </a>
+
+    <a href="history.html" class="nav-link">
+        <img src="assests/Icons/battery-charging.svg" alt="">
+        Charging History
+    </a>
+</nav>
+            <button type="button" id="logoutbtn" data-nav-logout>
+                <img src="assests/Icons/log-out.svg" alt="">
+                Logout
+            </button>
+        </aside>
+
+        <main class="profile-content">
+
+            <h1>Charging Session</h1>
+
+            <p class="profile-description" id="chargingMessage">
+                Charging in progress...
+            </p>
+
+            <div class="charging-grid">
+
+                <div class="profile-card battery-card">
+
+                    <h2>Battery Level</h2>
+
+                    <div class="battery-section">
+
+                        <div class="battery">
+                            <div class="battery-fill" id="batteryFill"></div>
+                            <span id="batteryPercentage">30%</span>
+                        </div>
+
+                        <p>Battery Level</p>
+
+                    </div>
+
+                    <button id="endChargingBtn" class="primary-btn">
+                        End Charging Session
+                    </button>
+
+                    <div class="charging-note">
+                        <span>⚡</span>
+                        <p>
+                            Charging will automatically stop when
+                            the battery is fully charged or the
+                            reservation time ends.
+                        </p>
+                    </div>
+
+                    <p id="message"></p>
+
+                </div>
+
+                <div class="profile-card reservation-card">
+
+                    <h2>Session Details</h2>
+
+                    <p>Reservation ID:
+                        <span id="reservationId"></span>
+                    </p>
+
+                    <p>Station:
+                        <span id="stationName"></span>
+                    </p>
+
+                    <p>Charger ID:
+                        <span id="chargerId"></span>
+                    </p>
+
+                    <p>Vehicle:
+                        <span id="vehicleName"></span>
+                    </p>
+
+                    <p>Charger Status:
+                        <span id="chargerStatus"></span>
+                    </p>
+
+                    <p>Charging Duration:
+                        <span id="chargingDuration">00:00:00</span>
+                    </p>
+
+                    <p>Energy Delivered:
+                        <span id="energyDelivered">0.00 kWh</span>
+                    </p>
+
+                    <p>Price per kWh:
+                        <span id="price"></span>
+                    </p>
+
+                    <p class="charging-total">Current Cost:
+                        <span id="currentCost">0.00 SAR</span>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/charging.js"></script>
+    <script src="js/navigation.js"></script>
+
+</body>
+</html>

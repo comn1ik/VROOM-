@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title data-i18n="title.home"> Home | Vroom Vroom </title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/stations.css">
+        <script src="js/i18n.js"></script>
+
+    </head>
+    <body class="profile-page station-page home-page">
+        <header class="profile-header">
+            <button type="button" class="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+            <img src="assests/logo-without-bg.png" alt="Vroom Logo">
+            <h1>Vroom Vroom</h1>
+            <button type="button" class="lang-toggle" data-lang-toggle data-i18n="lang.toggle">العربية</button>
+        </header>
+        <div class="profile-layout">
+            <aside class="profile-sidebar">
+                <nav class="profile-nav">
+                    <a class="nav-link active" aria-current="page" href="HOME.html">
+                        <img src="assests/Icons/house.svg" alt="">
+                        <span data-i18n="nav.home">Home</span>
+                    </a>
+                    <a class="nav-link" href="Stations.html">
+                        <img src="assests/Icons/map-pin.svg" alt="">
+                        <span data-i18n="nav.stations">Find Stations</span>
+                    </a>
+                    <div class="nav-divider"></div>
+                    <a class="nav-link" href="Profile.html">
+                        <img src="assests/Icons/user.svg" alt="">
+                        <span data-i18n="nav.profile">My Profile</span>
+                    </a>
+                    <a class="nav-link" href="Vehicle_payment.html">
+                       <img src="assests/Icons/car-front.svg" alt=""> 
+                       <span data-i18n="nav.vehicles">Vehicles &amp; Payment</span>
+                    </a>
+                    <a class="nav-link" href="reservations.html">
+                       <img src="assests/Icons/calendar.svg" alt=""> 
+                       <span data-i18n="nav.reservations">Reservations</span>
+                    </a>
+                    <a class="nav-link" href="history.html">
+                       <img src="assests/Icons/battery-charging.svg" alt=""> 
+                       <span data-i18n="nav.history">Charging History</span>
+                    </a>
+                </nav>
+                <button type="button" id="logoutbtn" data-nav-logout>
+                    <img src="assests/Icons/log-out.svg" alt=""> 
+                    <span data-i18n="nav.logout">Logout</span>
+                </button>
+            </aside>
+            <main class="profile-content">
+                <div class="page-heading">
+                    <div>
+                        <h1 id="welcomeTitle">Welcome Back 👋</h1>
+                        <p class="profile-description" data-i18n="home.subtitle">Find a charger near you and get back on the road.</p>
+                    </div>
+                    <a class="primary-btn" href="Stations.html">
+                       <img src="assests/Icons/map-pin.svg" alt="" class="ic"> 
+                       <span data-i18n="btn.findStations">Find Stations</span> 
+                    </a>
+                </div>
+                <form class="home-search" id="homeSearchForm" role="search">
+                    <div class="search-field">
+                      <img src="assests/Icons/search.svg" alt="" class="ic"> 
+                      <input type="search"  id="homeSearchInput" placeholder="Search for a station by name or area..." data-i18n-placeholder="home.searchPlaceholder" aria-label="Search Stations">
+                    </div>
+                    <button type="button" class="primary-btn" id="homeSearchBtn" data-i18n="btn.search">Search</button>
+                </form>
+                <div class="quick-filters">
+                    <span data-i18n="home.quick">Quick Filters:</span>
+                    <a href="Stations.html?available=1" data-i18n="quick.available">Available Now</a>
+                    <a href="Stations.html?type=DC" data-i18n="quick.dc">DC Fast Charging</a>
+                    <a href="Stations.html?type=AC" data-i18n="quick.ac">AC Charging</a>
+                    <a href="Stations.html?maxDistance=5" data-i18n="quick.5km">Within 5km</a>
+                    <a href="Stations.html?sort=price" data-i18n="quick.cheap">Cheapest First</a>
+                </div>
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><img src="assests/Icons/map-pin.svg" alt="" class="ic"></div>
+                        <div><strong id="statStations">0</strong><small data-i18n="stat.stations">Stations within 20km</small></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><img src="assests/Icons/plug.svg" alt="" class="ic"></div>
+                        <div><strong id="statAvailable">0</strong><small data-i18n="stat.available">Chargers Available Now</small></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon yellow"><img src="assests/Icons/wallet.svg" alt="" class="ic"></div>
+                         <div><strong id="statPrice">-</strong><small data-i18n="stat.price">Lowest Price (SAR/kWh)</small></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon navy"><img src="assests/Icons/calendar.svg" alt="" class="ic"></div>
+                         <div><strong id="statReservations">0</strong><small data-i18n="stat.res">Upcoming Reservations</small></div>
+                    </div>
+                </div>
+                <div class="home-grid">
+                    <section class="panel-card" aria-labelledby="nextTitle">
+                        <h2>
+                            <span id="nextTitle" data-i18n="home.next">Your Next Reservation</span>
+                            <span id="nextStatus"></span>
+                        </h2>
+                        <div id="nextReservation"></div>
+                    </section>
+                    <section class="panel-card" aria-labelledby="vehicleTitle">
+                        <h2 id="vehicleTitle" data-i18n="home.vehicle">My Vehicle</h2>
+                        <div id="vehicleBox"></div>
+                    </section>
+                </div>
+                <div class="section-title">
+                    <h2 data-i18n="home.nearby">Nearby Stations</h2>
+                    <a class="text-link" href="Stations.html">
+                        <span data-i18n="home.viewAll">View All</span>
+                        <img src="assests/Icons/chevron-right.svg" alt="" class="ic flip-rtl">
+                    </a>
+                </div>
+                <div class="station-grid" id="nearbyStations"></div>
+                <div class="empty-state" id="noStations" hidden>
+                    <div class="empty-icon"><img src="assests/Icons/map-pin.svg" alt="" class="ic"></div>
+                    <h2 data-i18n="home.noStations">No Stations Yet</h2>
+                    <p data-i18n="home.noStationsText">Charging stations added by the admin will appear here.</p>
+                </div>
+            </main>
+        </div>
+        <script src="js/navigation.js"></script>
+        <script src="js/data.js"></script>
+        <script src="js/reservation-common.js"></script>
+        <script src="js/stations-common.js"></script>
+         <script src="js/home.js"></script>
+         <script src="js/home-effects.js"></script>
+    </body>
+</html>

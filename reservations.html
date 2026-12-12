@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Reservations | Vroom Vroom</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    
+</head>
+
+<body class="profile-page vehicle-page charging-page reservation-page">
+
+    <header class="profile-header">
+        <button type="button"
+        class="mobile-menu-btn"
+        aria-label="Toggle navigation"
+        aria-expanded="false">
+    ☰
+</button>
+        <img src="assests/logo-without-bg.png" alt="Vroom Logo">
+        <h1>Vroom Vroom</h1>
+    </header>
+
+    <div class="profile-layout">
+
+        <aside class="profile-sidebar">
+            <nav class="profile-nav">
+
+                <a href="Profile.html" class="nav-link">
+                    <img src="assests/Icons/user.svg" alt="">
+                    My Profile
+                </a>
+
+                <a href="Vehicle_payment.html" class="nav-link">
+                    <img src="assests/Icons/car-front.svg" alt="">
+                    Vehicles &amp; Payment
+                </a>
+
+                <a href="reservations.html" class="nav-link active" aria-current="page">
+                    <img src="assests/Icons/calendar.svg" alt="">
+                    Reservations
+                </a>
+
+                <a href="history.html" class="nav-link">
+                    <img src="assests/Icons/battery-charging.svg" alt="">
+                    Charging History
+                </a>
+
+            </nav>
+
+            <button type="button" id="logoutbtn">
+                <img src="assests/Icons/log-out.svg" alt="">
+                Logout
+            </button>
+        </aside>
+
+        <main class="profile-content">
+
+            <div class="page-heading">
+                <div>
+                    <h1>My Reservations</h1>
+                    <p class="profile-description">
+                        View, modify or cancel your charging reservations.
+                    </p>
+                </div>
+
+                <a href="booking.html" class="primary-btn new-reservation-btn">
+                    + New Reservation
+                </a>
+            </div>
+
+            <div class="success-box" id="pageMessage" role="status" hidden>
+                <img src="assests/Icons/circle-check.svg" alt="">
+                <span id="pageMessageText"></span>
+            </div>
+
+            <div class="reservation-tabs" role="tablist">
+                <button type="button" class="tab-btn active" data-tab="upcoming" role="tab" aria-selected="true">
+                    Upcoming <span class="tab-count" id="upcomingCount">0</span>
+                </button>
+                <button type="button" class="tab-btn" data-tab="past" role="tab" aria-selected="false">
+                    Past &amp; Cancelled <span class="tab-count" id="pastCount">0</span>
+                </button>
+            </div>
+
+            <div id="reservationList" class="reservation-list"></div>
+
+            <div id="emptyReservations" class="profile-card empty-history" hidden>
+
+                <div class="history-icon">📅</div>
+
+                <h2 id="emptyTitle">No upcoming reservations</h2>
+
+                <p id="emptyText">
+                    Reserve a charger and it will appear here.
+                </p>
+
+                <a href="booking.html" class="primary-btn empty-action">
+                    Reserve a Charger
+                </a>
+
+            </div>
+
+            <div class="checkin-note">
+                <span>⚠</span>
+                <p>
+                    Reservations are cancelled automatically if you do not check in
+                    within 10 minutes of the start time.
+                </p>
+            </div>
+
+        </main>
+
+    </div>
+
+    <dialog id="cancelModal" class="delete-modal" aria-labelledby="cancelTitle" aria-describedby="cancelDescription">
+        <div class="delete-icon">
+            <img src="assests/Icons/trash.svg" alt="">
+        </div>
+        <h2 id="cancelTitle">Cancel reservation?</h2>
+        <p id="cancelDescription"></p>
+        <form method="dialog" class="modal-actions">
+            <button type="submit" value="keep" class="modal-cancel" autofocus>Keep it</button>
+            <button type="submit" value="cancel" class="modal-confirm">Cancel Reservation</button>
+        </form>
+    </dialog>
+
+    <script src="js/navigation.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/reservation-common.js"></script>
+    <script src="js/reservations.js"></script>
+    
+
+</body>
+</html>

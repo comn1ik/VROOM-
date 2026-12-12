@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vroom-Admin Chargers</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-page">
+    <nav class="sidebar">
+        <div class="brand"><img src="assests/logo.png" alt="logo"><span>Vroom Vroom</span></div>
+        <a href="AdminDashboard.html">Dashboard</a>
+        <a href="AdminAnalytics.html">Analytics</a>
+        <a href="AdminFlagged.html">Flagged Chargers</a>
+        <a href="AdminReport.html">Reports</a>
+        <a href="AdminStations.html">Stations</a>
+        <a href="AdminChargers.html" class="active">Chargers</a>
+        <a href="AdminUsers.html">Users</a>
+        <a href="Login.html">Log out</a>
+    </nav>
+    <main class="main">
+        <div class="page-head">
+            <div>
+                <h1>Manage Chargers</h1>
+                <p class="sub">Add chargers, set connector type and price, and change charger status. Changes are saved in this browser.</p>
+            </div>
+            <button type="button" class="btn primary" id="addBtn">Add charger</button>
+        </div>
+
+        <div id="message" role="status"></div>
+        <section class="grid stats" id="summary"></section>
+
+        <div class="card toolbar">
+            <label>Station
+                <select id="stationFilter"><option value="all">All stations</option></select>
+            </label>
+            <label>Status
+                <select id="statusFilter">
+                    <option value="all">All statuses</option>
+                    <option>Available</option>
+                    <option>Reserved</option>
+                    <option>Occupied</option>
+                    <option>Out of Service</option>
+                </select>
+            </label>
+        </div>
+
+        <section class="card">
+            <h2 id="tableTitle">Chargers</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>ID</th><th>Station</th><th>Connector</th><th>Power</th><th>Price per kWh</th><th>Status</th><th>Actions</th></tr>
+                    </thead>
+                    <tbody id="chargersBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="chargerDialog">
+        <form id="chargerForm" novalidate>
+            <h2 id="formTitle">Add charger</h2>
+            <label class="field">Station
+                <select id="fStation"></select>
+                <span class="error" id="eStation"></span>
+            </label>
+            <label class="field">Connector type
+                <select id="fConnector">
+                    <option value="AC">AC</option>
+                    <option value="DC">DC</option>
+                </select>
+            </label>
+            <div class="field-row">
+                <label class="field">Charging power (kW)
+                    <input type="text" id="fPower" inputmode="decimal" placeholder="22">
+                    <span class="error" id="ePower"></span>
+                </label>
+                <label class="field">Price per kWh (SAR)
+                    <input type="text" id="fPrice" inputmode="decimal" placeholder="0.60">
+                    <span class="error" id="ePrice"></span>
+                </label>
+            </div>
+            <div class="dialog-actions">
+                <button type="button" class="btn outline" data-close>Cancel</button>
+                <button type="submit" class="btn primary">Save charger</button>
+            </div>
+        </form>
+    </dialog>
+
+
+    <dialog id="deleteDialog">
+        <h2>Delete charger</h2>
+        <p id="deleteText"></p>
+        <div class="dialog-actions">
+            <button type="button" class="btn outline" data-close>Cancel</button>
+            <button type="button" class="btn danger" id="confirmDelete">Delete charger</button>
+        </div>
+    </dialog>
+
+    <script src="js/data.js"></script>
+    <script src="js/AdminChargers.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vroom-Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-page">
+   <nav class="sidebar">
+    <div class="brand"><img src="assests/logo.png" alt="logo"><span>Vroom Vroom</span></div>
+    <a href="AdminDashboard.html" class="active">Dashboard</a>
+    <a href="AdminAnalytics.html">Analytics</a>
+    <a href="AdminFlagged.html">Flagged Chargers</a>
+    <a href="AdminReport.html">Reports</a>
+    <a href="AdminStations.html">Stations</a>
+    <a href="AdminChargers.html">Chargers</a>
+    <a href="AdminUsers.html">Users</a>
+    <a href="Login.html">Log out</a>
+</nav>
+    <main class="main">
+        <h1>Dashboard</h1>
+        <p class="sub">Platform status at a glance. Data is simulated.</p>
+
+        <section class="grid stats" id="stats" aria-label="Summary statistics"></section>
+
+        <section class="card" style="margin-bottom:24px">
+            <h2>Reservations and cancellations (last 7 days)</h2>
+            <div class="trend" id="trend"></div>
+            <div class="legend">
+                <span><i class="dot" style="background:var(--color-primary)"></i>Reservations</span>
+                <span><i class="dot" style="background:var(--color-error)"></i>Cancellations</span>
+            </div>
+            <p class="tag" id="trendNote"></p>
+        </section>
+
+        <section class="card">
+            <h2>User accounts</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Action</th></tr></thead>
+                    <tbody id="users"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <script src="js/data.js"></script>
+    <script src="js/AdminDashboard.js"></script>
+</body>
+</html>

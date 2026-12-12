@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Receipt | Vroom Vroom</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="profile-page charging-page">
+
+    <header class="profile-header">
+        <button type="button"
+        class="mobile-menu-btn"
+        aria-label="Toggle navigation"
+        aria-expanded="false">
+    ☰
+</button>
+        <img src="assests/logo-without-bg.png" alt="Vroom Logo">
+        <h1>Vroom Vroom</h1>
+    </header>
+
+    <div class="profile-layout">
+
+        <aside class="profile-sidebar">
+          <nav class="profile-nav">
+    <a href="Profile.html" class="nav-link">
+        <img src="assests/Icons/user.svg" alt="">
+        My Profile
+    </a>
+
+    <a href="Vehicle_payment.html" class="nav-link">
+        <img src="assests/Icons/car-front.svg" alt="">
+        Vehicles & Payment
+    </a>
+
+    <a href="reservations.html" class="nav-link active">
+        <img src="assests/Icons/calendar.svg" alt="">
+        Reservations
+    </a>
+
+    <a href="history.html" class="nav-link">
+        <img src="assests/Icons/battery-charging.svg" alt="">
+        Charging History
+    </a>
+</nav>
+            <button type="button" id="logoutbtn" data-nav-logout>
+                <img src="assests/Icons/log-out.svg" alt="">
+                Logout
+            </button>
+        </aside>
+
+        <main class="profile-content">
+
+            <h1>Payment Successful!</h1>
+
+            <p class="profile-description">
+                Thank you for charging with Vroom Vroom.
+            </p>
+
+            <div class="receipt-grid">
+
+                <div class="profile-card reservation-card">
+
+                    <div class="receipt-heading">
+                        <h2>Charging Receipt</h2>
+                        <span class="receipt-status">✓ Paid</span>
+                    </div>
+
+                    <p>Reservation ID:
+                        <span id="reservationId"></span>
+                    </p>
+
+                    <p>Station:
+                        <span id="stationName"></span>
+                    </p>
+
+                    <p>Payment Date:
+                        <span id="paymentDate"></span>
+                    </p>
+
+                    <p>Charging Duration:
+                        <span id="chargingDuration"></span>
+                    </p>
+
+                    <p>Energy Delivered:
+                        <span id="energyDelivered"></span>
+                    </p>
+
+                    <p>Price per kWh:
+                        <span id="price"></span>
+                    </p>
+
+                    <p>Payment Method:
+                        <span id="paymentMethod"></span>
+                    </p>
+
+                    <div class="payment-total">
+                        <strong>Total Paid</strong>
+                        <span id="totalPaid"></span>
+                    </div>
+
+                </div>
+
+                <div class="profile-card completion-card">
+
+                    <div class="completion-heading">
+
+                        <div class="success-icon">✓</div>
+
+                        <h2>Session Completed</h2>
+
+                    </div>
+
+                    <p class="completion-description">
+                        Your charging session has been completed
+                        and your payment was successful.
+                    </p>
+
+                    <div class="receipt-actions">
+
+                        <button id="historyBtn"
+                                class="primary-btn">
+                            View Charging History
+                        </button>
+
+                        <button id="homeBtn"
+                                class="secondary-btn">
+                            Back to Home
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/receipt.js"></script>
+     <script src="js/navigation.js"></script>
+
+</body>
+</html>

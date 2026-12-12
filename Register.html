@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vroom-Register</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page register-page">
+    <div class="login-container">
+        <div class="brand-section">
+            <div class="brand-logo">
+                <img src="assests/logo.png"  alt="logo" class="brand-logo">
+                <h1>Vroom Vroom</h1>
+            </div>
+            <div class="brand-content">
+                <span class="brand-tag">ELECTRIC MOBILITY</span>
+                <h2>
+                    Every journey<br>
+                    <span>starts here.</span>
+                </h2>
+                <p>Find charging stations and book your charging sessions!</p>
+                <img src="assests/Electric car-rafiki.png" alt="Electric vehicle" class="brand-image">
+            </div>
+        </div>
+        <div class="form-section">
+            <div class="login-content">
+                <p class="form-tag">Get started with Vroom Vroom</p>
+                <h2>Create an account</h2>
+                <p class="form-description">
+                    Enter your details to create your account.
+                </p>
+                <form id="registerForm">
+                  <div class="error-box" id="registerError" hidden>
+                     <img src="assests/Icons/circle-exclamation-point.svg" alt="">
+                     <span id="registerErrorText"></span>
+                  </div>
+                  <div class="success-box" id="registerSuccess" hidden>
+                 <img src="assests/Icons/circle-check.svg" alt="">
+                 <span id="registerSuccessText"></span>
+                  </div>
+                    <div class="form-field">
+                        <label for="name">Full name</label>
+                        <div class="input-wrapper">
+                           <img src="assests/Icons/user.svg" class="input-icon" alt="">
+                        <input type="text" id="name" placeholder="Enter your full name" required>
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label for="email">Email address</label>
+                        <div class="input-wrapper">
+                            <img src="assests/Icons/mail (1).svg" class="input-icon" alt="">
+                            <input type="email" id="email" placeholder="Enter your email" required>
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label for="phoneNumber">Phone number</label>
+                        <div class="input-wrapper">
+                           <img src="assests/Icons/phone.svg" class="input-icon" alt="">
+                        <input type="tel" id="phoneNumber" placeholder="05XXXXXXXX" required minlength="10" maxlength="10">
+                        </div>
+                        <p class="field-hint">Enter a 10-digit phone number.</p>
+                    </div>
+                    <div class="form-field">
+                        <label for="password">Password</label>
+                        <div class="input-wrapper">
+                            <img src="assests/Icons/lock.svg" class="input-icon" alt="">
+                            <input type="password" id="password" placeholder="Enter your password" required minlength="8">
+                            <button type="button" class="password-toggle" id="togglePassword" aria-label="Show password">
+                                <img src="assests/Icons/eye-off.svg" id="eyeIcon" alt="">
+                            </button>
+                        </div>
+                        <p class="field-hint">Use at least 8 characters.</p>
+                    </div>
+                    <div class="form-field">
+                        <label for="confirmPassword">Confirm password</label>
+                        <div class="input-wrapper">
+                            <img src="assests/Icons/lock.svg" class="input-icon" alt="">
+                            <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                            <button type="button" class="password-toggle" id="toggleConfirmPassword" aria-label="Show password">
+                                <img src="assests/Icons/eye-off.svg" id="confirmEyeIcon" alt="">
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit">Create account</button>
+                </form>
+                <p class="register-link">
+                    Already have an account?
+                    <a href="Login.html">Login here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+    <script src="js/auth.js"></script>
+</body>
+</html>

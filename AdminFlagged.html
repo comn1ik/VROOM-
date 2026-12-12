@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vroom-Admin Flagged Chargers</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-page">
+   <nav class="sidebar">
+    <div class="brand"><img src="assests/logo.png" alt="logo"><span>Vroom Vroom</span></div>
+    <a href="AdminDashboard.html">Dashboard</a>
+    <a href="AdminAnalytics.html">Analytics</a>
+    <a href="AdminFlagged.html" class="active">Flagged Chargers</a>
+    <a href="AdminReport.html">Reports</a>
+    <a href="AdminStations.html">Stations</a>
+    <a href="AdminChargers.html">Chargers</a>
+    <a href="AdminUsers.html">Users</a>
+    <a href="Login.html">Log out</a>
+</nav>
+    <main class="main">
+        <h1>Flagged Chargers</h1>
+        <p class="sub">Out-of-service chargers that need maintenance. Data is simulated.</p>
+
+        <div class="card toolbar">
+            <label>Station
+                <select id="station"><option value="all">All stations</option></select>
+            </label>
+        </div>
+
+        <section class="grid stats" id="summary"></section>
+
+        <section class="card">
+            <h2>Chargers to send for maintenance</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Charger</th><th>Station</th><th>Connector</th><th>Power</th><th>Status</th><th>Active reservations</th></tr>
+                    </thead>
+                    <tbody id="flagged"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <script src="js/data.js"></script>
+    <script src="js/AdminFlagged.js"></script>
+</body>
+</html>

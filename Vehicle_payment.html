@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vroom - Vehicles &amp; Payment Methods</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="profile-page vehicle-page">
+    <header class="profile-header">
+        <button type="button"
+        class="mobile-menu-btn"
+        aria-label="Toggle navigation"
+        aria-expanded="false">
+    ☰
+</button>
+        <img src="assests/logo-without-bg.png" class="brand-logo" alt="Vroom Vroom logo">
+        <h1>Vroom Vroom</h1>
+    </header>
+    <div class="profile-layout">
+        <aside class="profile-sidebar">
+           <nav class="profile-nav">
+
+    <a href="Profile.html" class="nav-link">
+        <img src="assests/Icons/user.svg" alt="">
+        My Profile
+    </a>
+
+    <a href="Vehicle_payment.html" class="nav-link active">
+        <img src="assests/Icons/car-front.svg" alt="">
+        Vehicles & Payment
+    </a>
+
+    <a href="reservations.html" class="nav-link ">
+        <img src="assests/Icons/calendar.svg" alt="">
+        Reservations
+    </a>
+
+    <a href="history.html" class="nav-link">
+        <img src="assests/Icons/battery-charging.svg" alt="">
+        Charging History
+    </a>
+
+</nav>
+            <button type="button" id="logoutbtn">
+                <img src="assests/Icons/log-out.svg" alt="">
+                Logout
+            </button>
+        </aside>
+        <main class="profile-content">
+            <h1>Vehicles &amp; Payment Methods</h1>
+            <p class="profile-description">Manage your vehicles and payment methods.</p>
+            <div class="profile-card vehicle-card">
+                <div class="card-heading">
+                    <div class="section-icon">
+                        <img src="assests/Icons/car-front.svg" alt="">
+                    </div>
+                    <div>
+                        <h2>My Vehicles</h2>
+                        <p class="card-description">Add and manage your electric vehicles.</p>
+                    </div>
+                </div>
+                <form id="vehicleForm" novalidate>
+                    <div class="profile-fields">
+                        <div class="form-field">
+                            <label for="vehicleName">Vehicle Name</label>
+                            <div class="input-wrapper">
+                                <img src="assests/Icons/car-front.svg" class="input-icon" alt="">
+                                <input type="text" id="vehicleName" placeholder="Enter vehicle name" required>
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label for="plateNumber">Plate Number</label>
+                            <div class="input-wrapper">
+                                <img src="assests/Icons/hash.svg" class="input-icon" alt="">
+                                <input type="text" id="plateNumber" placeholder="e.g. 1234 ABC" required>
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label for="connectorType">Connector Type</label>
+                            <div class="input-wrapper">
+                                <img src="assests/Icons/plug.svg" class="input-icon" alt="">
+                                <select id="connectorType" required>
+                                    <option value="">Select connector type</option>
+                                    <option value="AC">AC</option>
+                                    <option value="DC">DC</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label for="batteryCapacity">Battery Capacity (kWh)</label>
+                            <div class="input-wrapper">
+                                <img src="assests/Icons/battery-charging.svg" class="input-icon" alt="">
+                                <input type="number" id="batteryCapacity" placeholder="10 - 200" min="10" max="200" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-actions">
+                        <button type="submit" id="vehicleSubmitBtn">
+                            <img src="assests/Icons/plus.svg" alt="">
+                            Add Vehicle
+                        </button>
+                        <button type="button" class="cancel-edit" id="vehicleCancelBtn" hidden>Cancel</button>
+                    </div>
+                </form>
+                <h3>Saved Vehicles</h3>
+                <div id="vehicleList" class="saved-list"></div>
+            </div>
+            <div class="profile-card payment-card">
+                <div class="card-heading">
+                    <div class="section-icon">
+                        <img src="assests/Icons/credit-card.svg" alt="">
+                    </div>
+                    <div>
+                        <h2>Payment Methods</h2>
+                        <p class="card-description">Manage your payment methods.</p>
+                    </div>
+                </div>
+                <p class="payment-notice">For testing only. Do not enter real card details.</p>
+                <form id="paymentForm" novalidate autocomplete="off">
+                    <div class="profile-fields">
+                        <div class="form-field">
+                            <label for="paymentMethod">Payment Method</label>
+                            <div class="input-wrapper">
+                                <img src="assests/Icons/credit-card.svg" class="input-icon" alt="">
+                                <select id="paymentMethod" required>
+                                    <option value="">Select payment method</option>
+                                    <option value="Mada">Mada</option>
+                                    <option value="Visa">Visa</option>
+                                    <option value="Mastercard">Mastercard</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label for="cardholderName">Cardholder Name</label>
+                            <div class="input-wrapper">
+                                <img src="assests/Icons/user.svg" class="input-icon" alt="">
+                                <input type="text" id="cardholderName" placeholder="Enter cardholder name" autocomplete="off" required>
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label for="cardNumber">Card Number</label>
+                            <div class="input-wrapper">
+                                <img src="assests/Icons/hash.svg" class="input-icon" alt="">
+                                <input type="text" id="cardNumber" maxlength="19" inputmode="numeric" placeholder="0000 0000 0000 1234" autocomplete="off" required>
+                            </div>
+                            <p class="field-hint">Use 12 zeros followed by 4 fictional digits.</p>
+                        </div>
+                        <div class="form-field">
+                            <label for="expiryDate">Expiry Date</label>
+                            <div class="input-wrapper">
+                                <img src="assests/Icons/calendar.svg" class="input-icon" alt="">
+                                <input type="text" id="expiryDate" placeholder="MM/YYYY" maxlength="7" inputmode="numeric" autocomplete="off" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-actions">
+                        <button type="submit" id="paymentSubmitBtn">
+                            <img src="assests/Icons/plus.svg" alt="">
+                            Add Payment Method
+                        </button>
+                        <button type="button" class="cancel-edit" id="paymentCancelBtn" hidden>Cancel</button>
+                    </div>
+                </form>
+                <h3>Saved Payment Methods</h3>
+                <div id="paymentList" class="saved-list"></div>
+            </div>
+        </main>
+    </div>
+    <dialog id="deleteModal" class="delete-modal" aria-labelledby="deleteTitle" aria-describedby="deleteDescription">
+        <div class="delete-icon">
+            <img src="assests/Icons/trash.svg" alt="">
+        </div>
+        <h2 id="deleteTitle"></h2>
+        <p id="deleteDescription"></p>
+        <form method="dialog" class="modal-actions">
+            <button type="submit" value="cancel" class="modal-cancel" autofocus>Cancel</button>
+            <button type="submit" value="delete" class="modal-confirm">Delete</button>
+        </form>
+    </dialog>
+    <script src="js/Vehicle_payment.js"></script>
+      <script src="js/navigation.js"></script>
+</body>
+</html>

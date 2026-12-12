@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vroom-Admin Stations</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-page">
+    <nav class="sidebar">
+        <div class="brand"><img src="assests/logo.png" alt="logo"><span>Vroom Vroom</span></div>
+        <a href="AdminDashboard.html">Dashboard</a>
+        <a href="AdminAnalytics.html">Analytics</a>
+        <a href="AdminFlagged.html">Flagged Chargers</a>
+        <a href="AdminReport.html">Reports</a>
+        <a href="AdminStations.html" class="active">Stations</a>
+        <a href="AdminChargers.html">Chargers</a>
+        <a href="AdminUsers.html">Users</a>
+        <a href="Login.html">Log out</a>
+    </nav>
+    <main class="main">
+        <div class="page-head">
+            <div>
+                <h1>Manage Stations</h1>
+                <p class="sub">Add, edit and delete charging stations. Changes are saved in this browser.</p>
+            </div>
+            <button type="button" class="btn primary" id="addBtn">Add station</button>
+        </div>
+
+        <div id="message" role="status"></div>
+
+        <div class="card toolbar">
+            <label>Search
+                <input type="text" id="search" placeholder="Name or address">
+            </label>
+        </div>
+
+        <section class="card">
+            <h2 id="tableTitle">Stations</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>ID</th><th>Name</th><th>Address</th><th>Opening hours</th><th>Chargers</th><th>Actions</th></tr>
+                    </thead>
+                    <tbody id="stationsBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- add / edit window -->
+    <dialog id="stationDialog">
+        <form id="stationForm" novalidate>
+            <h2 id="formTitle">Add station</h2>
+            <label class="field">Station name
+                <input type="text" id="fName" maxlength="60">
+                <span class="error" id="eName"></span>
+            </label>
+            <label class="field">Address
+                <input type="text" id="fAddress" maxlength="120">
+                <span class="error" id="eAddress"></span>
+            </label>
+            <div class="field-row">
+                <label class="field">Latitude
+                    <input type="text" id="fLat" inputmode="decimal" placeholder="24.7136">
+                    <span class="error" id="eLat"></span>
+                </label>
+                <label class="field">Longitude
+                    <input type="text" id="fLng" inputmode="decimal" placeholder="46.6753">
+                    <span class="error" id="eLng"></span>
+                </label>
+            </div>
+            <label class="field">Opening hours
+                <input type="text" id="fHours" maxlength="40" placeholder="24 hours">
+                <span class="error" id="eHours"></span>
+            </label>
+            <div class="dialog-actions">
+                <button type="button" class="btn outline" data-close>Cancel</button>
+                <button type="submit" class="btn primary">Save station</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- delete confirmation window -->
+    <dialog id="deleteDialog">
+        <h2>Delete station</h2>
+        <p id="deleteText"></p>
+        <div class="dialog-actions">
+            <button type="button" class="btn outline" data-close>Cancel</button>
+            <button type="button" class="btn danger" id="confirmDelete">Delete station</button>
+        </div>
+    </dialog>
+
+    <script src="js/data.js"></script>
+    <script src="js/AdminStations.js"></script>
+</body>
+</html>

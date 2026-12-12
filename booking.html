@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reserve a Charger | Vroom Vroom</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="profile-page vehicle-page charging-page reservation-page">
+
+    <header class="profile-header">
+        <button type="button"
+        class="mobile-menu-btn"
+        aria-label="Toggle navigation"
+        aria-expanded="false">
+    ☰
+</button>
+        <img src="assests/logo-without-bg.png" alt="Vroom Logo">
+        <h1>Vroom Vroom</h1>
+    </header>
+
+    <div class="profile-layout">
+
+        <aside class="profile-sidebar">
+            <nav class="profile-nav">
+
+                <a href="Profile.html" class="nav-link">
+                    <img src="assests/Icons/user.svg" alt="">
+                    My Profile
+                </a>
+
+                <a href="Vehicle_payment.html" class="nav-link">
+                    <img src="assests/Icons/car-front.svg" alt="">
+                    Vehicles &amp; Payment
+                </a>
+
+                <a href="reservations.html" class="nav-link active" aria-current="page">
+                    <img src="assests/Icons/calendar.svg" alt="">
+                    Reservations
+                </a>
+
+                <a href="history.html" class="nav-link">
+                    <img src="assests/Icons/battery-charging.svg" alt="">
+                    Charging History
+                </a>
+
+            </nav>
+
+            <button type="button" id="logoutbtn">
+                <img src="assests/Icons/log-out.svg" alt="">
+                Logout
+            </button>
+        </aside>
+
+        <main class="profile-content">
+
+            <h1 id="pageTitle">Reserve a Charger</h1>
+
+            <p class="profile-description" id="pageDescription">
+                Choose a station, a charger and a time window for your charging session.
+            </p>
+
+            <form id="bookingForm" class="booking-grid" novalidate>
+
+                <!-- ===== Booking Form ===== -->
+                <div class="profile-card booking-form-card">
+
+                    <div class="error-box" id="bookingError" role="alert" hidden>
+                        <img src="assests/Icons/circle-exclamation-point.svg" alt="">
+                        <span id="bookingErrorText"></span>
+                    </div>
+
+                    <div class="card-heading">
+                        <div class="section-icon">
+                            <img src="assests/Icons/plug.svg" alt="">
+                        </div>
+                        <div>
+                            <h2>Station &amp; Charger</h2>
+                            <p class="card-description">Select where you want to charge.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="stationSelect">Charging Station</label>
+                        <div class="input-wrapper">
+                            <img src="assests/Icons/plug.svg" class="input-icon" alt="">
+                            <select id="stationSelect" required>
+                                <option value="" disabled selected>Select a station</option>
+                            </select>
+                        </div>
+                        <p class="field-hint" id="stationAddress"></p>
+                    </div>
+
+                    <div class="form-field">
+                        <span class="field-label">Charger</span>
+                        <div id="chargerList" class="charger-list" role="radiogroup" aria-label="Charger">
+                            <p class="no-payment-methods">Select a station to see its chargers.</p>
+                        </div>
+                    </div>
+
+                    <h3>Vehicle &amp; Time</h3>
+
+                    <div class="profile-fields">
+
+                        <div class="form-field">
+                            <label for="vehicleSelect">Vehicle</label>
+                            <div class="input-wrapper">
+                                <img src="assests/Icons/car-front.svg" class="input-icon" alt="">
+                                <select id="vehicleSelect" required>
+                                    <option value="" disabled selected>Select a vehicle</option>
+                                </select>
+                            </div>
+                            <p class="field-hint" id="vehicleHint"></p>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="batteryLevel">Current Battery Level (%)</label>
+                            <div class="input-wrapper">
+                                <img src="assests/Icons/battery-charging.svg" class="input-icon" alt="">
+                                <input type="number" id="batteryLevel" min="0" max="99" step="1" value="20" required>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="reservationDate">Date</label>
+                            <div class="input-wrapper">
+                                <img src="assests/Icons/calendar.svg" class="input-icon" alt="">
+                                <input type="date" id="reservationDate" required>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="startTime">Start Time</label>
+                            <div class="input-wrapper">
+                                <img src="assests/Icons/calendar.svg" class="input-icon" alt="">
+                                <input type="time" id="startTime" required>
+                            </div>
+                            <button type="button" id="startNowBtn" class="text-btn">Start now</button>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="duration">Duration</label>
+                            <div class="input-wrapper">
+                                <img src="assests/Icons/calendar.svg" class="input-icon" alt="">
+                                <select id="duration" required>
+                                    <option value="30">30 minutes</option>
+                                    <option value="60" selected>1 hour</option>
+                                    <option value="90">1 hour 30 minutes</option>
+                                    <option value="120">2 hours</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="endTime">End Time</label>
+                            <div class="input-wrapper">
+                                <img src="assests/Icons/calendar.svg" class="input-icon" alt="">
+                                <input type="text" id="endTime" readonly>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ===== Reservation Summary ===== -->
+                <div class="booking-summary">
+
+                    <div class="profile-card reservation-card">
+
+                        <h2>Reservation Summary</h2>
+
+                        <p>Station:
+                            <span id="sumStation">-</span>
+                        </p>
+
+                        <p>Charger:
+                            <span id="sumCharger">-</span>
+                        </p>
+
+                        <p>Vehicle:
+                            <span id="sumVehicle">-</span>
+                        </p>
+
+                        <p>Date:
+                            <span id="sumDate">-</span>
+                        </p>
+
+                        <p>Time:
+                            <span id="sumTime">-</span>
+                        </p>
+
+                        <p>Price per kWh:
+                            <span id="sumPrice">-</span>
+                        </p>
+
+                        <p>Estimated Energy:
+                            <span id="sumEnergy">-</span>
+                        </p>
+
+                        <div class="payment-total">
+                            <strong>Estimated Cost</strong>
+                            <span id="sumCost" class="estimated-cost">0.00 SAR</span>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" id="confirmBtn" class="primary-btn">
+                        Confirm Reservation
+                    </button>
+
+                    <a href="reservations.html" id="cancelEditLink" class="manage-payment-link" hidden>
+                        Back to My Reservations
+                    </a>
+
+                    <div class="checkin-note">
+                        <span>⚠</span>
+                        <p>
+                            Please check in within 10 minutes of your start time,
+                            otherwise the reservation is cancelled automatically.
+                        </p>
+                    </div>
+
+                </div>
+
+            </form>
+
+        </main>
+
+    </div>
+
+    <script src="js/navigation.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/reservation-common.js"></script>
+    <script src="js/booking.js"></script>
+
+</body>
+</html>

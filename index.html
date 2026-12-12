@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="'en">
+    <head>
+         <title data-i18n="title.landing">Vroom Vroom | EV Charging Made Simple</title>
+         <meta charset="UTF-8">
+         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+         <link rel="icon" href="assests/logo-without-bg.png">
+
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/stations.css">
+
+        <script src="js/i18n.js"></script>
+    </head>
+    <body class="landing-page">
+         <header class="landing-nav" id="landingNav">
+        <div class="landing-container">
+            <a class="landing-brand" href="index.html">
+                <img src="assests/logo-without-bg.png" alt="Vroom Logo">
+                Vroom Vroom
+            </a>
+            <nav class="landing-links" aria-label="Main">
+                <a href="#features" data-i18n="l.features">Features</a>
+                <a href="#how" data-i18n="l.how">How it works</a>
+                <a href="#stations" data-i18n="l.stations">Stations</a>
+            </nav>
+
+            <div class="landing-auth" id="landingAuth">
+                <a class="ghost-btn" href="Login.html" data-i18n="l.login">Log in</a>
+                <a class="primary-btn" href="Register.html" data-i18n="l.getStarted">Get Started</a>
+            </div>
+
+            <div class="landing-tools">
+                <button type="button" class="lang-toggle dark" data-lang-toggle data-i18n="lang.toggle">العربية</button>
+                <button type="button" class="landing-menu-btn" id="landingMenuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+            </div>
+        </div>
+    </header>
+     <section class="hero">
+        <div class="landing-container">
+            <div>
+                <span class="hero-tag" data-i18n="hero.tag">ELECTRIC MOBILITY</span>
+                <h1>
+                    <span data-i18n="hero.title1">Find, reserve and charge</span>
+                    <span class="accent" data-i18n="hero.title2">without the wait.</span>
+                </h1>
+                <p class="hero-text" data-i18n="hero.text">
+                    Vroom Vroom shows you nearby charging stations with live charger availability,
+                    lets you reserve a charger in a few steps, and tells you the cost before you plug in.
+                </p>
+
+                <form class="hero-search" id="heroSearchForm" role="search">
+                    <div class="search-field">
+                        <img src="assests/Icons/search.svg" alt="" class="ic">
+                        <input type="search" id="heroSearchInput" placeholder="Search for a station or area..." data-i18n-placeholder="hero.placeholder" aria-label="Search stations">
+                    </div>
+                    <button type="submit" class="primary-btn" data-i18n="btn.findStations">Find Stations</button>
+                </form>
+
+                <div class="hero-stats">
+                    <div><strong id="heroStations">0</strong><span data-i18n="hero.statStations">Charging stations</span></div>
+                    <div><strong id="heroChargers">0</strong><span data-i18n="hero.statChargers">Chargers</span></div>
+                    <div><strong class="accent" id="heroAvailable">0</strong><span data-i18n="hero.statAvailable">Available right now</span></div>
+                </div>
+            </div>
+             <img class="hero-image" src="assests/Electric car-rafiki.png" alt="Electric car charging at a station" data-i18n-alt="hero.imgAlt">
+        </div>
+    </section>
+    <section class="landing-section" id="features">
+        <div class="landing-container">
+            <div class="section-head">
+                <span class="eyebrow" data-i18n="l.features">Features</span>
+                <h2 data-i18n="feat.title">Everything you need to charge with confidence</h2>
+                <p data-i18n="feat.text">No more arriving at a station without knowing if a charger is free.</p>
+            </div>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <div class="feature-icon"><img src="assests/Icons/map-pin.svg" alt="" class="ic"></div>
+                    <h3 data-i18n="feat1.t">Find nearby stations</h3>
+                    <p data-i18n="feat1.d">Search by name and filter by distance, price, AC/DC charger type and availability.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon blue"><img src="assests/Icons/zap.svg" alt="" class="ic"></div>
+                    <h3 data-i18n="feat2.t">Live availability</h3>
+                    <p data-i18n="feat2.d">See which chargers are available, reserved, occupied or out of service right now.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon yellow"><img src="assests/Icons/calendar.svg" alt="" class="ic"></div>
+                    <h3 data-i18n="feat3.t">Reserve in seconds</h3>
+                    <p data-i18n="feat3.d">Pick a charger and a time window, and it is held for you when you arrive.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon navy"><img src="assests/Icons/wallet.svg" alt="" class="ic"></div>
+                    <h3 data-i18n="feat4.t">Clear pricing</h3>
+                    <p data-i18n="feat4.d">Know the price per kWh and your estimated cost before you start charging.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+    <section class="landing-section alt" id="how">
+        <div class="landing-container">
+            <div class="section-head">
+                <span class="eyebrow" data-i18n="l.how">How it works</span>
+                <h2 data-i18n="how.title">Three steps to a full battery</h2>
+            </div>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3 data-i18n="step1.t">Search</h3>
+                    <p data-i18n="step1.d">Find a station near you that fits your car's connector and your budget.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3 data-i18n="step2.t">Reserve</h3>
+                    <p data-i18n="step2.d">Choose a charger and time. Check in within 10 minutes of your start time.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3 data-i18n="step3.t">Charge &amp; pay</h3>
+                    <p data-i18n="step3.d">Track your battery while charging and pay with your saved payment method.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="landing-section" id="stations">
+        <div class="landing-container">
+            <div class="section-head">
+                <span class="eyebrow" data-i18n="l.stations">Stations</span>
+                <h2 data-i18n="st.title">Charging stations in Riyadh</h2>
+                <p data-i18n="st.text">Live charger availability from our network.</p>
+            </div>
+
+            <div class="preview-layout">
+                <div class="map-card">
+                    <div class="station-map" id="landingMap"></div>
+                </div>
+
+                <div>
+                    <div class="preview-list" id="previewList"></div>
+                    <div class="preview-more">
+                        <a class="secondary-btn" href="Stations.html" data-i18n="st.all">See all stations</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="landing-section" style="padding-top:0">
+        <div class="landing-container">
+            <div class="cta-band">
+                <div>
+                    <h2>
+                        <span data-i18n="cta.title1">Ready to</span>
+                        <span class="accent" data-i18n="cta.title2">charge?</span>
+                    </h2>
+                    <p id="ctaText"></p>
+                </div>
+                <div class="cta-actions">
+                    <a class="primary-btn" href="Register.html" id="ctaPrimary"></a>
+                    <a class="ghost-btn" href="Login.html" id="ctaSecondary"></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="landing-footer">
+        <div class="landing-container">
+            <a class="landing-brand" href="index.html">
+                <img src="assests/logo-without-bg.png" alt="">
+                Vroom Vroom
+            </a>
+            <span data-i18n="footer.text">© 2026 Vroom Vroom · IMSIU Department of Computer Science</span>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/stations-common.js"></script>
+    <script src="js/landing.js"></script>
+    <script src="js/landing-effects.js"></script>
+
+    </body>
+</html>

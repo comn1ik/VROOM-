@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vroom - Profile</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="profile-page">
+    <header class="profile-header">
+        <button type="button"
+        class="mobile-menu-btn"
+        aria-label="Toggle navigation"
+        aria-expanded="false">
+    ☰
+</button>
+        <img src="assests/logo-without-bg.png" class="brand-logo" alt="Vroom Vroom logo">
+        <h1>Vroom Vroom</h1>
+    </header>
+    <div class="profile-layout">
+        <aside class="profile-sidebar">
+            <nav class="profile-nav">
+           
+
+    <a href="Profile.html" class="nav-link active">
+        <img src="assests/Icons/user.svg" alt="">
+        My Profile
+    </a>
+
+    <a href="Vehicle_payment.html" class="nav-link">
+        <img src="assests/Icons/car-front.svg" alt="">
+        Vehicles & Payment
+    </a>
+
+    <a href="reservations.html" class="nav-link ">
+        <img src="assests/Icons/calendar.svg" alt="">
+        Reservations
+    </a>
+
+    <a href="history.html" class="nav-link">
+        <img src="assests/Icons/battery-charging.svg" alt="">
+        Charging History
+    </a>
+
+
+            </nav>
+            <button type="button" id="logoutbtn">
+                <img src="assests/Icons/log-out.svg" alt="">
+                Logout
+            </button>
+        </aside>
+        <main class="profile-content">
+            <h1>My Profile</h1>
+            <p class="profile-description">Manage your personal information.</p>
+            <div class="profile-user">
+                <div class="profile-avatar">
+                    <img src="assests/Icons/user.svg" alt="">
+                </div>
+                <div class="profile-user-info">
+                    <h3 id="profileName"></h3>
+                    <p>Driver account</p>
+                </div>
+            </div>
+            <div class="profile-card">
+                <h2>Personal Information</h2>
+                <p class="card-description">Select Edit profile to make changes.</p>
+                <form id="profileForm" novalidate>
+                    <div class="error-box" id="profileError" role="alert" hidden>
+                        <img src="assests/Icons/circle-exclamation-point.svg" alt="">
+                        <span id="profileErrorText"></span>
+                    </div>
+                    <div class="success-box" id="profileSuccess" role="status" hidden>
+                        <img src="assests/Icons/circle-check.svg" alt="">
+                        <span>Profile updated successfully!</span>
+                    </div>
+                    <div class="profile-fields">
+                        <div class="form-field">
+                            <label for="name">Full Name</label>
+                            <div class="input-wrapper">
+                                <img src="assests/Icons/user.svg" class="input-icon" alt="">
+                                <input type="text" id="name" readonly>
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label for="email">Email Address</label>
+                            <div class="input-wrapper">
+                                <img src="assests/Icons/mail (1).svg" class="input-icon" alt="">
+                                <input type="email" id="email" readonly>
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label for="phoneNumber">Phone Number</label>
+                            <div class="input-wrapper">
+                                <img src="assests/Icons/phone.svg" class="input-icon" alt="">
+                                <input type="tel" id="phoneNumber" readonly>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-actions">
+                        <button type="button" id="editbtn">
+                            <img src="assests/Icons/pencil.svg" alt="">
+                            Edit Profile
+                        </button>
+                        <button type="submit" id="savebtn" disabled>
+                            <img src="assests/Icons/check.svg" alt="">
+                            Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+    <script src="js/Profile.js"></script>
+    <script src="js/navigation.js"></script>
+</body>
+</html>

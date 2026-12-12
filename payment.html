@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment | Vroom Vroom</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="profile-page charging-page">
+
+    <header class="profile-header">
+        <button type="button"
+        class="mobile-menu-btn"
+        aria-label="Toggle navigation"
+        aria-expanded="false">
+    ☰
+</button>
+        <img src="assests/logo-without-bg.png" alt="Vroom Logo">
+        <h1>Vroom Vroom</h1>
+    </header>
+
+    <div class="profile-layout">
+
+        <aside class="profile-sidebar">
+           <nav class="profile-nav">
+    <a href="Profile.html" class="nav-link">
+        <img src="assests/Icons/user.svg" alt="">
+        My Profile
+    </a>
+
+    <a href="Vehicle_payment.html" class="nav-link">
+        <img src="assests/Icons/car-front.svg" alt="">
+        Vehicles & Payment
+    </a>
+
+    <a href="reservations.html" class="nav-link active">
+        <img src="assests/Icons/calendar.svg" alt="">
+        Reservations
+    </a>
+
+    <a href="history.html" class="nav-link">
+        <img src="assests/Icons/battery-charging.svg" alt="">
+        Charging History
+    </a>
+</nav>
+            <button type="button" id="logoutbtn" data-nav-logout>
+                <img src="assests/Icons/log-out.svg" alt="">
+                Logout
+            </button>
+        </aside>
+
+        <main class="profile-content">
+
+            <h1>Payment</h1>
+
+            <p class="profile-description">
+                Complete your charging session payment.
+            </p>
+
+            <div class="charging-content">
+
+                <div class="profile-card reservation-card">
+
+                    <h2>Payment Summary</h2>
+
+                    <p>Reservation ID:
+                        <span id="reservationId"></span>
+                    </p>
+
+                    <p>Station:
+                        <span id="stationName"></span>
+                    </p>
+
+                    <p>Energy Delivered:
+                        <span id="energyDelivered"></span>
+                    </p>
+
+                    <p>Price per kWh:
+                        <span id="price"></span>
+                    </p>
+
+                    <div class="payment-total">
+                        <strong>Total Amount</strong>
+                        <span id="totalAmount">0.00 SAR</span>
+                    </div>
+
+                </div>
+
+                <div class="profile-card payment-card">
+
+                    <h2>Payment Method</h2>
+
+                    <p class="card-description">
+                        Select a saved payment method.
+                    </p>
+
+                    <div id="paymentMethods"></div>
+
+                    <a id="managePaymentMethods"
+                       class="manage-payment-link" hidden>
+                        + Manage Payment Methods
+                    </a>
+
+                </div>
+
+                <div class="payment-actions">
+
+                    <button id="payBtn"
+                            class="primary-btn" disabled>
+                        Pay Now
+                    </button>
+
+                    <p id="message"></p>
+
+                    <div class="payment-note">
+                        <span>ⓘ</span>
+                        <p>
+                            Simulated payment.
+                            No real charges will be made.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/payment.js"></script>
+    <script src="js/navigation.js"></script>
+
+</body>
+</html>
