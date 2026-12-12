@@ -3420,3 +3420,57 @@ body.admin-page{margin:0;font-family:'IBM Plex Sans Arabic',sans-serif;backgroun
 [dir="rtl"] .vv-admin .bar-fill {
     transform-origin: right;
 }
+.menu-toggle, .menu-overlay { display: none; }
+
+@media (max-width: 900px) {
+  body.admin-page .sidebar {
+    position: fixed !important;
+    top: 0; left: 0; bottom: 0;
+    width: 260px; height: 100vh;
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    gap: 4px;
+    padding: 20px 12px;
+    overflow-y: auto;
+    background: #111f33;
+    transform: translateX(-100%);
+    transition: transform .25s ease;
+    z-index: 1001;
+  }
+  body.admin-page .sidebar.open { transform: translateX(0); }
+ body.admin-page .sidebar a {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  white-space: nowrap;
+}
+
+body.admin-page .sidebar a[href="Login.html"] {
+  margin-top: auto;
+}
+
+  body.admin-page .main {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-top: 70px;
+  }
+
+  .menu-toggle {
+    display: block;
+    position: fixed; top: 12px; left: 12px;
+    width: 44px; height: 44px;
+    border: 0; border-radius: 12px;
+    background: #111f33; color: #fff;
+    font-size: 24px; cursor: pointer;
+    z-index: 1000;
+  }
+  .menu-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0, 0, 0, .5);
+    z-index: 1000;
+  }
+  .menu-overlay.show { display: block; }
+}

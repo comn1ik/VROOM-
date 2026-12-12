@@ -21,7 +21,6 @@ if (mobileMenuButton && mobileSidebar) {
 }
 
 
-// ===== Logout (pages whose own script has no logout) =====
 
 const navLogoutButton = document.querySelector("#logoutbtn[data-nav-logout]");
 
@@ -33,7 +32,7 @@ if (navLogoutButton) {
 }
 const driverNav = document.querySelector(".profile-nav");
 
-if (driverNav && !driverNav.querySelector('a[href="HOME.html"]')) {
+if (driverNav && !driverNav.querySelector('a[href="HOME.html" i], a[href="Stations.html" i]')) {
     const label = function (key, english) {
         return typeof t === "function" ? t(key) : english;
     };
