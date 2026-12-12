@@ -348,6 +348,31 @@ if (toggleConfirmNewPassword) {
         }
     });
 }
+async function createDemoAdmin() {
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+
+    const email = "admin@gmail.com";
+
+    if (users.some(u => u.email === email)) {
+        return;
+    }
+
+    const admin = {
+        name: "Demo Admin",
+        email: email,
+        phoneNumber: "0500000000",
+        role: "Admin",
+        status: "Active",
+        passwordHash: await hashPassword("DemoAdmin123"),
+        vehicles: [],
+        paymentMethods: []
+    };
+
+    users.push(admin);
+    localStorage.setItem("users", JSON.stringify(users));
+}
+
+createDemoAdmin();
 document.addEventListener("DOMContentLoaded", function () {
 
     const page = document.body;
